@@ -1,0 +1,8 @@
+is_global = true
+build_property.RootNamespace = thuchanh
+build_property.ProjectDir = /Users/lethien/Desktop/C#/blazor/baitap24/thuchanh/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 
+build_property.EnableCodeStyleSeverity = 

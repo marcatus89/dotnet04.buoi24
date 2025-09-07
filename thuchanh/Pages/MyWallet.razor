@@ -1,0 +1,45 @@
+@using System
+@using System.Collections.Generic
+
+<h3>My Wallet</h3>
+<p>Total Balance</p>
+<div class="balance-display">
+    $@Balance.ToString("N2")
+</div>
+<button class="btn btn-success" @onclick="() => OnDeposit.InvokeAsync()">Deposit</button>
+<button class="btn btn-danger" @onclick="() => OnWithdraw.InvokeAsync()">Withdraw</button>
+
+<hr/>
+
+<h4>Transaction History</h4>
+@if (History.Count > 0)
+{
+    <ul class="list-group">
+        @foreach (var transaction in History)
+        {
+            <li class="list-group-item">
+                <span class="transaction-type @(transaction.Type == "Deposit" ? "text-success" : "text-danger")">@transaction.Type</span>
+                <span>$@transaction.Amount.ToString("N2")</span>
+                <span class="float-right">@transaction.Date.ToShortDateString()</span>
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p>No transactions yet.</p>
+}
+
+@code {
+    [Parameter]
+    public double Balance { get; set; }
+
+    [Parameter]
+    public List<Transaction> History { get; set; }
+
+    [Parameter]
+    public EventCallback OnDeposit { get; set; }
+
+    [Parameter]
+    public EventCallback OnWithdraw { get; set; }
+}

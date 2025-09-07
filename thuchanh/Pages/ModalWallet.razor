@@ -1,0 +1,57 @@
+@* ModalWallet.razor *@
+
+@if (IsVisible)
+{
+    <div class="modal fade show d-block" tabindex="-1" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">@ModalTitle</h5>
+                    <button type="button" class="close" @onclick="HideModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <input type="number" class="form-control" @bind="Amount" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="HideModal">Cancel</button>
+                    <button type="button" class="btn btn-primary" @onclick="HandleSubmit">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public string ModalTitle { get; set; }
+
+    [Parameter]
+    public EventCallback<double> OnSubmit { get; set; }
+
+    [Parameter]
+    public EventCallback OnCancel { get; set; }
+
+    public double Amount { get; set; } = 0;
+    public bool IsVisible { get; set; }
+
+    public void ShowModal()
+    {
+        IsVisible = true;
+        Amount = 0;
+        StateHasChanged();
+    }
+
+    public void HideModal()
+    {
+        IsVisible = false;
+        StateHasChanged();
+    }
+
+    private void HandleSubmit()
+    {
+        OnSubmit.InvokeAsync(Amount);
+    }
+}

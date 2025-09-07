@@ -1,0 +1,72 @@
+﻿@page "/"
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <MyWallet Balance="@_walletData.Balance" 
+                       History="@_walletData.History" 
+                       OnDeposit="ShowDepositModal" 
+                       OnWithdraw="ShowWithdrawModal" />
+        </div>
+    </div>
+</div>
+
+<ModalWallet @ref="modalRef" 
+             ModalTitle="@_modalTitle" 
+             OnSubmit="HandleModalSubmit" 
+             OnCancel="HideModal" />
+
+@code {
+    private MyWalletData _walletData = new MyWalletData();
+    private ModalWallet modalRef;
+    private string _modalTitle;
+    private string _currentAction; 
+
+    protected override void OnInitialized()
+    {
+        // Khởi tạo lịch sử giao dịch mẫu
+        _walletData.History.Add(new Transaction { Type = "Deposit", Amount = 500, Date = DateTime.Now.AddDays(-2) });
+        _walletData.History.Add(new Transaction { Type = "Withdraw", Amount = 200, Date = DateTime.Now.AddDays(-1) });
+    }
+
+    private void ShowDepositModal()
+    {
+        _currentAction = "deposit";
+        _modalTitle = "Deposit Money";
+        modalRef.ShowModal();
+    }
+
+    private void ShowWithdrawModal()
+    {
+        _currentAction = "withdraw";
+        _modalTitle = "Withdraw Money";
+        modalRef.ShowModal();
+    }
+
+    private void HandleModalSubmit(double amount)
+    {
+        if (_currentAction == "deposit")
+        {
+            _walletData.Balance += amount;
+            _walletData.History.Insert(0, new Transaction { Type = "Deposit", Amount = amount, Date = DateTime.Now });
+        }
+        else if (_currentAction == "withdraw")
+        {
+            if (amount <= 0 || amount > _walletData.Balance)
+            {
+                // Hiển thị thông báo lỗi
+                return;
+            }
+            _walletData.Balance -= amount;
+            _walletData.History.Insert(0, new Transaction { Type = "Withdraw", Amount = amount, Date = DateTime.Now });
+        }
+
+        modalRef.HideModal();
+        StateHasChanged(); // Cập nhật lại giao diện
+    }
+
+    private void HideModal()
+    {
+        modalRef.HideModal();
+    }
+}
